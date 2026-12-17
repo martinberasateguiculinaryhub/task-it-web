@@ -1,0 +1,12 @@
+{
+  "name": "task-it-web",
+  "version": "1.0.0",
+  "description": "Task It! — tareas sueltas y rutinas. Versión web responsive (PWA), sin dependencias.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Task It!">
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="#0B1026" stroke="#2A3166" stroke-width="2"/>
+  <g transform="rotate(-6 32 32)">
+    <path d="M14 10H50V38L36 52H14Z" fill="#C6F432"/>
+    <path d="M36 52V38H50Z" fill="#8B7BFF"/>
+    <path d="M21 28l6 6 11-12" fill="none" stroke="#0B1026" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

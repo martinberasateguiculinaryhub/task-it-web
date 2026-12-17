@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Task It!</title>
+<meta name="description" content="Task It! — one-off tasks and routines in one place. Tareas sueltas y rutinas en un solo sitio.">
+<meta name="theme-color" content="#F6F7FE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1026" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Task It!">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="src/app.js"></script>
+</head>
+<body>
+<noscript><p style="padding:24px;font-family:sans-serif">Task It! needs JavaScript. / Task It! necesita JavaScript.</p></noscript>
+
+<div class="app">
+  <div class="head">
+    <header class="topbar">
+      <h1 class="brand">Task It<span>!</span></h1>
+      <p class="today-date" id="today-date"></p>
+      <button type="button" class="icon-btn" id="btn-settings" data-i18n-aria="settings" data-i18n-title="settings">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </header>
+
+    <div class="side">
+      <nav class="tabs" id="tabs"></nav>
+      <div class="tags" id="tags" role="group" data-i18n-aria="tags_label"></div>
+    </div>
+
+    <button type="button" class="fab" id="fab">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <span data-i18n="fab"></span>
+    </button>
+  </div>
+
+  <main class="main">
+    <ul class="notes" id="list"></ul>
+    <p class="empty" id="empty" hidden></p>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span id="toast-text"></span>
+  <button type="button" id="toast-undo"></button>
+</div>
+
+<!-- Editor -->
+<dialog id="editor" class="sheet" aria-labelledby="editor-title">
+  <form id="editor-form" novalidate>
+    <header class="sheet-head">
+      <h2 id="editor-title"></h2>
+      <button type="button" class="icon-btn" id="editor-close" data-i18n-aria="close" data-i18n-title="close">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+
+    <div class="sheet-body">
+      <label class="field">
+        <span data-i18n="field_title"></span>
+        <input id="f-title" maxlength="200" autocomplete="off" required>
+      </label>
+
+      <label class="field">
+        <span data-i18n="field_notes"></span>
+        <textarea id="f-notes" rows="2" maxlength="2000"></textarea>
+      </label>
+
+      <fieldset class="field">
+        <legend data-i18n="label_type"></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="type" value="SPORADIC"><span data-i18n="type_sporadic"></span></label>
+          <label class="chip"><input type="radio" name="type" value="ROUTINE"><span data-i18n="type_routine"></span></label>
+        </div>
+      </fieldset>
+
+      <div class="row2">
+        <div class="field">
+          <label for="f-date" id="f-date-label"></label>
+          <div class="with-clear">
+            <input type="date" id="f-date">
+            <button type="button" class="icon-btn small" id="f-date-clear" data-i18n-aria="clear" data-i18n-title="clear">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-time" data-i18n="reminder_time"></label>
+          <div class="with-clear">
+            <input type="time" id="f-time">
+            <button type="button" class="icon-btn small" id="f-time-clear" data-i18n-aria="clear" data-i18n-title="clear">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <p class="hint" id="f-reminder-hint" data-i18n="reminder_needs_date"></p>
+
+      <div class="field">
+        <label for="f-tags" data-i18n="field_tags"></label>
+        <input id="f-tags" autocomplete="off" data-i18n-ph="tags_placeholder">
+        <div class="chips" id="f-tag-suggestions"></div>
+      </div>
+
+      <fieldset class="field" id="f-routine" hidden>
+        <legend data-i18n="label_repeats"></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="repeat" value="DAYS"><span data-i18n="repeat_days"></span></label>
+          <label class="chip"><input type="radio" name="repeat" value="WEEKDAYS"><span data-i18n="repeat_weekdays"></span></label>
+          <label class="chip"><input type="radio" name="repeat" value="MONTHS"><span data-i18n="repeat_months"></span></label>
+        </div>
+        <label class="field inner" id="f-interval-wrap">
+          <span id="f-interval-label"></span>
+          <input type="number" id="f-interval" min="1" max="365" inputmode="numeric">
+        </label>
+        <div class="chips" id="f-weekdays"></div>
+      </fieldset>
+
+      <p class="error" id="f-error" role="alert" hidden></p>
+    </div>
+
+    <footer class="sheet-foot">
+      <button type="button" class="btn danger" id="f-delete" data-i18n="delete"></button>
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost" id="f-cancel" data-i18n="cancel"></button>
+      <button type="submit" class="btn primary" data-i18n="save"></button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- Ajustes -->
+<dialog id="settings" class="sheet" aria-labelledby="settings-title">
+  <div class="sheet-head">
+    <h2 id="settings-title" data-i18n="settings"></h2>
+    <button type="button" class="icon-btn" id="settings-close" data-i18n-aria="close" data-i18n-title="close">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body">
+    <fieldset class="field">
+      <legend data-i18n="language"></legend>
+      <div class="chips" id="s-lang"></div>
+    </fieldset>
+    <fieldset class="field">
+      <legend data-i18n="theme"></legend>
+      <div class="chips" id="s-theme"></div>
+    </fieldset>
+    <div class="field">
+      <span class="legend" data-i18n="notifications"></span>
+      <button type="button" class="btn ghost" id="s-notif"></button>
+      <p class="hint" id="s-notif-note" data-i18n="notif_note"></p>
+    </div>
+    <div class="field">
+      <span class="legend" data-i18n="data_title"></span>
+      <p class="hint" data-i18n="data_note"></p>
+      <div class="chips">
+        <button type="button" class="btn ghost" id="s-export" data-i18n="export"></button>
+        <button type="button" class="btn ghost" id="s-import" data-i18n="import"></button>
+        <input type="file" id="s-file" accept="application/json,.json" hidden>
+      </div>
+    </div>
+    <button type="button" class="btn primary" id="s-install" data-i18n="install" hidden></button>
+  </div>
+</dialog>
+</body>
+</html>
